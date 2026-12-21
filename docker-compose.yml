@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: gem-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: gemuser
+      POSTGRES_PASSWORD: gempass
+      POSTGRES_DB: gemdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
